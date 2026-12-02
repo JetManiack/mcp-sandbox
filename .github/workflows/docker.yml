@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE: ghcr.io/jetmaniack/go-ai-executor
+  IMAGE: ghcr.io/jetmaniack/mcp-sandbox
 
 jobs:
   test:
