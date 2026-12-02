@@ -50,7 +50,9 @@ const fallbackVersion = "dev"
 // set at the server level would sever it mid-session.
 func clearWriteDeadline(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		http.NewResponseController(w).SetWriteDeadline(time.Time{})
+		// Best effort: ErrNotSupported only means the writer has no deadline
+		// to clear, which is the outcome this middleware wants anyway.
+		_ = http.NewResponseController(w).SetWriteDeadline(time.Time{})
 		next.ServeHTTP(w, r)
 	})
 }
