@@ -60,7 +60,9 @@ func Handler(devel bool) (http.Handler, error) {
 		}
 		f, openErr := sub.Open(fsPath)
 		if openErr == nil {
-			f.Close()
+			// Only probing for existence; nothing was read, so a close
+			// error cannot change the response.
+			_ = f.Close()
 			fileServer.ServeHTTP(w, r)
 			return
 		}
