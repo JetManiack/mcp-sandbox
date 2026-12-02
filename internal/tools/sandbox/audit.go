@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
-	"gorm.io/gorm"
 
 	"github.com/JetManiack/mcp-sandbox/internal/auth"
 	"github.com/JetManiack/mcp-sandbox/internal/storage"
@@ -105,8 +104,3 @@ func audited[In, Out any](
 		return result, out, callErr
 	}
 }
-
-// useDB returns r.db to expose it to audited without direct field access across
-// compilation units. In practice audited is in the same package so direct
-// access works — this alias keeps the code readable.
-func useDB(r *Registrar) *gorm.DB { return r.db }

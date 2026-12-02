@@ -1,4 +1,4 @@
-# go-ai-executor
+# mcp-sandbox
 
 Three binaries: a server, the workers it dispatches to, and a standalone helper
 for a developer's own machine.
@@ -507,7 +507,7 @@ audited, one not — is worse than one of each done properly.
 ## Deployment
 
 ```sh
-docker build -t go-ai-executor .
+docker build -t mcp-sandbox .
 docker compose --profile app up --build   # the server and one worker, locally
 docker compose up -d                      # Postgres alone, for the storage suite
 ```
@@ -516,7 +516,7 @@ Both commands ship in one image; the first argument picks which (`./executor`,
 `./worker`). The image is multi-stage (`golang:1.26-alpine` → `alpine:3.22`), runs
 as uid 65532, and fails the build if the frontend assets are missing rather than
 shipping a binary that 404s on every asset. Published to
-`ghcr.io/jetmaniack/go-ai-executor` on pushes to `main` and on tags, after an
+`ghcr.io/jetmaniack/mcp-sandbox` on pushes to `main` and on tags, after an
 image smoke test that boots the container and requests the paths a browser
 actually requests.
 
